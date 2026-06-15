@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agriturismo Alle Visele del Grossa – Gambellara (VI)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sage: #6B7F5E;
+    --sage-light: #EEF2EB;
+    --sage-dark: #3D4D33;
+    --earth: #A07850;
+    --earth-light: #F5EDE3;
+    --cream: #FAF8F3;
+    --text: #2A2820;
+    --text-muted: #6B6755;
+    --gold: #C9A84C;
+    --gold-light: #F5E9C8;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(250,248,243,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(107,127,94,0.18);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 3rem; height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--sage-dark); letter-spacing: 0.03em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-size: 12px; color: var(--text-muted); text-decoration: none;
+    letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sage); }
+  .nav-cta {
+    background: var(--sage); color: white; border: none;
+    padding: 9px 22px; font-size: 12px; font-family: 'Inter', sans-serif;
+    font-weight: 600; cursor: pointer; border-radius: 2px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: background 0.2s; text-decoration: none; display: inline-block;
+  }
+  .nav-cta:hover { background: var(--sage-dark); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { display: none; }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(to bottom, rgba(30,28,20,0.30) 0%, rgba(30,28,20,0.62) 100%),
+      url('https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?w=1600&q=85') center/cover no-repeat;
+    display: flex; flex-direction: column;
+    justify-content: flex-end; align-items: flex-start;
+    padding: 0 4rem 7rem;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-block; background: var(--gold);
+    color: var(--sage-dark); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 5px 16px; margin-bottom: 1.4rem; border-radius: 1px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+    color: white; line-height: 1.05; font-weight: 400;
+    max-width: 680px; margin-bottom: 1rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 17px; color: rgba(255,255,255,0.80);
+    max-width: 500px; line-height: 1.7; margin-bottom: 2.6rem; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-hero-primary {
+    background: var(--sage); color: white; border: none;
+    padding: 15px 34px; font-size: 14px; font-family: 'Inter', sans-serif;
+    font-weight: 600; cursor: pointer; border-radius: 2px;
+    letter-spacing: 0.03em; transition: background 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-hero-primary:hover { background: var(--sage-dark); }
+  .btn-hero-outline {
+    background: transparent; color: white;
+    border: 1.5px solid rgba(255,255,255,0.55);
+    padding: 14px 30px; font-size: 14px; font-family: 'Inter', sans-serif;
+    font-weight: 400; cursor: pointer; border-radius: 2px;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-hero-outline:hover { background: rgba(255,255,255,0.12); border-color: white; }
+  .hero-scroll-hint {
+    position: absolute; bottom: 2.5rem; right: 4rem;
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.55); font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .hero-scroll-line { width: 44px; height: 1px; background: rgba(255,255,255,0.35); }
+
+  @media (max-width: 768px) {
+    .hero { padding: 0 1.5rem 5rem; }
+    .hero-scroll-hint { display: none; }
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--sage-dark); color: white;
+    display: flex; justify-content: center; flex-wrap: wrap;
+    padding: 1.4rem 2rem; gap: 3rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold); display: block;
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; opacity: 0.65; margin-top: 3px; display: block;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5.5rem 4rem; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 0.9rem; display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.9rem);
+    font-weight: 400; line-height: 1.18; color: var(--sage-dark);
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 4rem 1.5rem; }
+  }
+
+  /* ── ABOUT ── */
+  .about { background: white; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img {
+    width: 100%; height: 540px;
+    background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80') center/cover;
+    border-radius: 3px;
+  }
+  .about-img-badge {
+    position: absolute; bottom: 2rem; right: -2.5rem;
+    background: var(--gold); color: var(--sage-dark);
+    padding: 1.3rem 1.6rem; border-radius: 2px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.05rem;
+    max-width: 200px; line-height: 1.5; text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+  }
+  .about-content .section-title { margin-bottom: 1.8rem; }
+  .about-content p {
+    font-size: 15px; line-height: 1.85;
+    color: var(--text-muted); margin-bottom: 1.1rem;
+  }
+  .features-list {
+    list-style: none; margin-top: 2rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;
+  }
+  .features-list li {
+    font-size: 14px; color: var(--text);
+    display: flex; align-items: center; gap: 9px;
+  }
+  .features-list li::before {
+    content: ''; width: 7px; height: 7px;
+    background: var(--gold); border-radius: 50%; flex-shrink: 0;
+  }
+
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-img { height: 280px; }
+    .about-img-badge { right: 0.5rem; bottom: -1.5rem; font-size: 0.9rem; max-width: 160px; }
+  }
+
+  /* ── ROOMS ── */
+  .rooms { background: var(--cream); }
+  .rooms-header {
+    text-align: center; max-width: 620px;
+    margin: 0 auto 3.8rem;
+  }
+  .rooms-header p { color: var(--text-muted); margin-top: 1rem; line-height: 1.7; font-size: 15px; }
+  .rooms-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem; max-width: 1100px; margin: 0 auto;
+  }
+  .room-card {
+    background: white; border-radius: 4px; overflow: hidden;
+    border: 1px solid rgba(107,127,94,0.13);
+    transition: transform 0.22s, box-shadow 0.22s;
+  }
+  .room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 44px rgba(0,0,0,0.09);
+  }
+  .room-img {
+    height: 230px; background-size: cover; background-position: center;
+    position: relative;
+  }
+  .room-tag {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--sage); color: white;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 4px 11px; border-radius: 2px;
+  }
+  .room-body { padding: 1.5rem; }
+  .room-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 400;
+    margin-bottom: 0.5rem; color: var(--sage-dark);
+  }
+  .room-amenities {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 0.9rem;
+  }
+  .amenity-tag {
+    background: var(--sage-light); color: var(--sage-dark);
+    font-size: 10px; font-weight: 600; letter-spacing: 0.06em;
+    padding: 3px 9px; border-radius: 20px;
+  }
+  .room-desc {
+    font-size: 13px; color: var(--text-muted);
+    line-height: 1.7; margin-bottom: 1.2rem;
+  }
+  .room-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 1.1rem; border-top: 1px solid rgba(0,0,0,0.07);
+  }
+  .room-price { font-size: 1.25rem; font-weight: 700; color: var(--sage-dark); }
+  .room-price span { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+  .btn-room {
+    font-size: 12px; color: var(--sage); border: 1.5px solid var(--sage);
+    background: transparent; padding: 7px 16px; cursor: pointer;
+    font-family: 'Inter', sans-serif; font-weight: 600; border-radius: 2px;
+    transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .btn-room:hover { background: var(--sage); color: white; }
+  .rooms-note {
+    text-align: center; margin-top: 2rem;
+    font-size: 13px; color: var(--text-muted);
+  }
+
+  @media (max-width: 900px) {
+    .rooms-grid { grid-template-columns: 1fr; max-width: 480px; }
+  }
+
+  /* ── BOOKING ── */
+  .booking { background: var(--sage-dark); padding: 5.5rem 4rem; }
+  .booking-inner { max-width: 920px; margin: 0 auto; }
+  .booking-header { text-align: center; margin-bottom: 3rem; }
+  .booking-header .section-eyebrow { color: var(--gold); }
+  .booking-header .section-title { color: white; }
+  .booking-header p { color: rgba(255,255,255,0.65); margin-top: 1rem; font-size: 15px; }
+
+  .booking-form {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 4px; padding: 2.8rem;
+  }
+  .form-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.3rem; margin-bottom: 1.3rem;
+  }
+  .form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.13em; text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  .form-input, .form-select, .form-textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: white; padding: 12px 15px;
+    font-size: 14px; font-family: 'Inter', sans-serif;
+    border-radius: 2px; outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--gold); background: rgba(255,255,255,0.1);
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.28); }
+  .form-select {
+    appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C9A84C'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
+    background-color: rgba(255,255,255,0.07);
+  }
+  .form-select option { background: #3D4D33; color: white; }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .form-full { grid-column: 1 / -1; }
+
+  .form-actions {
+    margin-top: 2rem; display: flex;
+    align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.2rem;
+  }
+  .form-note {
+    font-size: 12px; color: rgba(255,255,255,0.42);
+    max-width: 380px; line-height: 1.6;
+  }
+  .form-note a { color: var(--gold); text-decoration: none; }
+  .btn-submit {
+    background: var(--gold); color: var(--sage-dark);
+    border: none; padding: 15px 40px;
+    font-size: 14px; font-family: 'Inter', sans-serif;
+    font-weight: 700; cursor: pointer; border-radius: 2px;
+    letter-spacing: 0.04em; transition: opacity 0.2s;
+    text-transform: uppercase;
+  }
+  .btn-submit:hover { opacity: 0.88; }
+
+  #confirmation {
+    display: none;
+    background: rgba(107,127,94,0.18);
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 4px; padding: 1.4rem 1.8rem;
+    margin-top: 1.5rem; color: white; font-size: 14px; line-height: 1.7;
+  }
+  #confirmation strong { color: var(--gold); font-size: 16px; display: block; margin-bottom: 4px; }
+
+  @media (max-width: 768px) {
+    .booking { padding: 4rem 1.5rem; }
+    .booking-form { padding: 1.6rem; }
+    .form-row, .form-row-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--earth-light); }
+  .reviews-inner { max-width: 1060px; margin: 0 auto; }
+  .reviews-top {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .reviews-score {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .reviews-stars { color: var(--gold); font-size: 22px; letter-spacing: 3px; }
+  .reviews-score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700; color: var(--sage-dark);
+  }
+  .reviews-score-sub { font-size: 13px; color: var(--text-muted); }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.3rem;
+  }
+  .review-card {
+    background: white; padding: 1.6rem;
+    border-radius: 4px; border: 1px solid rgba(160,120,80,0.12);
+  }
+  .review-stars-sm { color: var(--gold); font-size: 13px; margin-bottom: 0.7rem; }
+  .review-text {
+    font-size: 14px; color: var(--text-muted);
+    line-height: 1.75; font-style: italic; margin-bottom: 1.2rem;
+  }
+  .review-author { font-size: 13px; font-weight: 600; color: var(--text); }
+  .review-date { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  @media (max-width: 768px) {
+    .reviews-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── LOCATION ── */
+  .location-section {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+  }
+  .location-info {
+    background: white;
+    padding: 5.5rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .location-info .section-title { margin-bottom: 2.2rem; }
+  .location-detail {
+    display: flex; align-items: flex-start;
+    gap: 14px; margin-bottom: 1.6rem;
+  }
+  .location-icon {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--sage-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0; margin-top: 2px;
+  }
+  .location-text strong {
+    display: block; font-size: 13px; font-weight: 600; margin-bottom: 3px;
+  }
+  .location-text span { font-size: 14px; color: var(--text-muted); }
+  .btn-maps {
+    display: inline-block; margin-top: 1.5rem;
+    background: var(--sage); color: white;
+    text-decoration: none; padding: 13px 28px;
+    font-size: 13px; font-weight: 600; border-radius: 2px;
+    letter-spacing: 0.04em; transition: background 0.2s;
+  }
+  .btn-maps:hover { background: var(--sage-dark); }
+  .map-area {
+    background: linear-gradient(135deg, var(--sage-light) 0%, var(--earth-light) 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1.4rem; padding: 3rem;
+  }
+  .map-pin { font-size: 4rem; }
+  .map-place {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--sage-dark);
+    text-align: center; line-height: 1.4;
+  }
+  .map-place span {
+    display: block; font-family: 'Inter', sans-serif;
+    font-size: 13px; color: var(--text-muted); margin-top: 4px;
+    font-style: normal;
+  }
+  .btn-maps-outline {
+    display: inline-block;
+    border: 1.5px solid var(--sage); color: var(--sage-dark);
+    text-decoration: none; padding: 11px 24px;
+    font-size: 13px; font-weight: 600; border-radius: 2px;
+    letter-spacing: 0.04em; transition: all 0.2s;
+    background: white;
+  }
+  .btn-maps-outline:hover { background: var(--sage); color: white; }
+
+  @media (max-width: 900px) {
+    .location-section { grid-template-columns: 1fr; }
+    .location-info { padding: 4rem 1.5rem; }
+    .map-area { min-height: 280px; }
+  }
+
+  /* ── CONTACT STRIP ── */
+  .contact-strip {
+    background: var(--gold); padding: 2.2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .contact-strip-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--sage-dark);
+  }
+  .contact-strip-tel {
+    font-size: 2rem; font-weight: 700; color: var(--sage-dark);
+    font-family: 'Playfair Display', serif; text-decoration: none;
+  }
+  .contact-strip-tel:hover { opacity: 0.8; }
+  .contact-strip-note { font-size: 13px; color: rgba(61,77,51,0.7); }
+
+  @media (max-width: 768px) {
+    .contact-strip { padding: 2rem 1.5rem; }
+    .contact-strip-tel { font-size: 1.5rem; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text); padding: 2.8rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.2rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: white; font-size: 15px; font-weight: 700;
+  }
+  .footer-logo span { display: block; font-family: 'Inter', sans-serif; font-size: 11px; color: rgba(255,255,255,0.4); font-weight: 400; margin-top: 2px; }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a {
+    font-size: 12px; color: rgba(255,255,255,0.45);
+    text-decoration: none; transition: color 0.2s; letter-spacing: 0.04em;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 768px) {
+    footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Alle Visele del Grossa</a>
+  <ul class="nav-links">
+    <li><a href="#about">Chi siamo</a></li>
+    <li><a href="#rooms">Camere</a></li>
+    <li><a href="#reviews">Recensioni</a></li>
+    <li><a href="#location">Dove siamo</a></li>
+  </ul>
+  <a class="nav-cta" href="#booking">Prenota ora</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-tag">Gambellara · Provincia di Vicenza · Veneto</div>
+  <h1>Dove la campagna<br>diventa <em>casa</em></h1>
+  <p class="hero-sub">
+    Un rifugio autentico tra le vigne di Gambellara: cucina veneta genuina,
+    camere rustiche e l'accoglienza calda di una famiglia vera.
+  </p>
+  <div class="hero-actions">
+    <a class="btn-hero-primary" href="#booking">Prenota il tuo soggiorno</a>
+    <a class="btn-hero-outline" href="#about">Scopri di più</a>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="hero-scroll-line"></div>
+    Scorri
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num">4,4 ★</span>
+    <span class="stat-label">Valutazione Google</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">195+</span>
+    <span class="stat-label">Recensioni verificate</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Prodotti locali</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">Km 0</span>
+    <span class="stat-label">Cucina dal territorio</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <div class="about-img"></div>
+      <div class="about-img-badge">"Cucina casalinga squisita e atmosfera familiare"</div>
+    </div>
+    <div class="about-content">
+      <span class="section-eyebrow">La nostra storia</span>
+      <h2 class="section-title">Un agriturismo<br>con l'anima</h2>
+      <p>
+        Immerso nella tranquillità delle colline di Gambellara, in provincia di Vicenza,
+        l'Agriturismo Alle Visele del Grossa è un luogo dove il tempo rallenta e
+        i sapori tornano autentici.
+      </p>
+      <p>
+        La nostra cucina è fatta di piatti semplici e genuini, preparati con cura
+        e rispetto per la tradizione veneta. La tagliata, i formaggi locali, le verdure
+        dell'orto: ogni pasto è un racconto del territorio.
+      </p>
+      <p>
+        Che tu venga per una cena in famiglia, una celebrazione speciale o per dormire
+        nel silenzio della campagna, troverai sempre un posto caldo e accogliente ad aspettarti.
+      </p>
+      <ul class="features-list">
+        <li>Cucina veneta tradizionale</li>
+        <li>Camere rustiche e confortevoli</li>
+        <li>Prodotti propri e km zero</li>
+        <li>Spazi per eventi e gruppi</li>
+        <li>Parcheggio riservato agli ospiti</li>
+        <li>Atmosfera familiare e autentica</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms" id="rooms">
+  <div class="rooms-header">
+    <span class="section-eyebrow">Pernottamento</span>
+    <h2 class="section-title">Le nostre camere</h2>
+    <p>Scegli il tuo rifugio ideale. Ogni camera è pensata per farti sentire a casa,
+       con comfort essenziali e vista sulla campagna veneta.</p>
+  </div>
+  <div class="rooms-grid">
+
+    <!-- Camera 1 -->
+    <div class="room-card">
+      <div class="room-img" style="background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&q=80');">
+        <div class="room-tag">Classica</div>
+      </div>
+      <div class="room-body">
+        <div class="room-name">Camera della Vigna</div>
+        <div class="room-amenities">
+          <span class="amenity-tag">Bagno privato</span>
+          <span class="amenity-tag">AC</span>
+          <span class="amenity-tag">Vista vigne</span>
+        </div>
+        <div class="room-desc">
+          Camera doppia con vista sulle vigne circostanti. Arredamento rustico in legno,
+          bagno privato con doccia, biancheria inclusa, aria condizionata.
+        </div>
+        <div class="room-meta">
+          <div class="room-price">€75 <span>/ notte</span></div>
+          <button class="btn-room" onclick="prenotaCamera('Camera della Vigna – €75/notte')">Prenota</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Camera 2 -->
+    <div class="room-card">
+      <div class="room-img" style="background-image: url('https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80');">
+        <div class="room-tag">Superior</div>
+      </div>
+      <div class="room-body">
+        <div class="room-name">Camera del Bosco</div>
+        <div class="room-amenities">
+          <span class="amenity-tag">Terrazzo</span>
+          <span class="amenity-tag">Vasca</span>
+          <span class="amenity-tag">Colazione incl.</span>
+        </div>
+        <div class="room-desc">
+          Ampia camera matrimoniale con terrazzo panoramico sulla campagna.
+          Bagno con doccia e vasca, prodotti di cortesia, colazione inclusa ogni mattina.
+        </div>
+        <div class="room-meta">
+          <div class="room-price">€95 <span>/ notte</span></div>
+          <button class="btn-room" onclick="prenotaCamera('Camera del Bosco – €95/notte')">Prenota</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Camera 3 -->
+    <div class="room-card">
+      <div class="room-img" style="background-image: url('https://images.unsplash.com/photo-1502952629928-4fd2e4ffe1fc?w=600&q=80');">
+        <div class="room-tag">Family</div>
+      </div>
+      <div class="room-body">
+        <div class="room-name">Suite del Grossa</div>
+        <div class="room-amenities">
+          <span class="amenity-tag">Fino a 4 pers.</span>
+          <span class="amenity-tag">Salotto</span>
+          <span class="amenity-tag">Vista aperta</span>
+        </div>
+        <div class="room-desc">
+          Suite spaziosa per famiglie: zona matrimoniale più letti singoli.
+          Ideale per 3–4 persone. Ampio salotto, vista sulla campagna aperta.
+        </div>
+        <div class="room-meta">
+          <div class="room-price">€130 <span>/ notte</span></div>
+          <button class="btn-room" onclick="prenotaCamera('Suite del Grossa – €130/notte')">Prenota</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p class="rooms-note">
+    Prezzi indicativi per notte · Check-in dalle 15:00 · Check-out entro le 11:00 · Animali domestici: richiedi disponibilità
+  </p>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <div class="booking-header">
+      <span class="section-eyebrow">Prenota il tuo soggiorno</span>
+      <h2 class="section-title">Richiedi disponibilità</h2>
+      <p>Compila il modulo qui sotto e ti risponderemo entro 24 ore per confermare la tua prenotazione.</p>
+    </div>
+
+    <div class="booking-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="f-nome">Nome e Cognome *</label>
+          <input type="text" id="f-nome" class="form-input" placeholder="Mario Rossi">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-email">Indirizzo email *</label>
+          <input type="email" id="f-email" class="form-input" placeholder="mario@email.it">
+        </div>
+      </div>
+
+      <div class="form-row form-row-3">
+        <div class="form-group">
+          <label class="form-label" for="f-checkin">Data check-in *</label>
+          <input type="date" id="f-checkin" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-checkout">Data check-out *</label>
+          <input type="date" id="f-checkout" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-ospiti">Numero ospiti *</label>
+          <select id="f-ospiti" class="form-select">
+            <option value="">Seleziona</option>
+            <option value="1">1 ospite</option>
+            <option value="2">2 ospiti</option>
+            <option value="3">3 ospiti</option>
+            <option value="4">4 ospiti</option>
+            <option value="5+">5 o più</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="f-camera">Tipo di camera</label>
+          <select id="f-camera" class="form-select">
+            <option value="">Scegli la camera</option>
+            <option>Camera della Vigna – €75/notte</option>
+            <option>Camera del Bosco – €95/notte</option>
+            <option>Suite del Grossa – €130/notte</option>
+            <option>Non so ancora, consigliami voi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-tel">Telefono (opzionale)</label>
+          <input type="tel" id="f-tel" class="form-input" placeholder="+39 340 758 2565">
+        </div>
+      </div>
+
+      <div class="form-group form-full" style="margin-bottom: 0;">
+        <label class="form-label" for="f-note">Note o richieste speciali</label>
+        <textarea id="f-note" class="form-textarea"
+          placeholder="Es. allergie alimentari, culla per bambini, occasione speciale, domande sulla struttura..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <div class="form-note">
+          La richiesta non è vincolante fino alla nostra conferma scritta.
+          Risponderemo entro 24 ore. Puoi anche chiamarci direttamente al
+          <a href="tel:+393407582565">340 758 2565</a>.
+        </div>
+        <button class="btn-submit" onclick="inviaRichiesta()">Invia richiesta →</button>
+      </div>
+
+      <div id="confirmation">
+        <strong>✓ Richiesta inviata con successo!</strong>
+        Grazie per aver scelto Alle Visele del Grossa. Riceverai una risposta entro 24 ore
+        all'indirizzo email indicato. Nel frattempo puoi contattarci al
+        <strong>340 758 2565</strong>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-top">
+      <div>
+        <span class="section-eyebrow">Cosa dicono i nostri ospiti</span>
+        <h2 class="section-title">Recensioni</h2>
+      </div>
+      <div class="reviews-score">
+        <div>
+          <div class="reviews-stars">★★★★★</div>
+          <div class="reviews-score-sub">195 recensioni su Google</div>
+        </div>
+        <div class="reviews-score-num">4,4</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars-sm">★★★★★</div>
+        <p class="review-text">
+          "Siamo andati all'agriturismo per festeggiare un compleanno. Locale piacevole,
+          personale gentile, il cibo molto buono e genuino. La tagliata è stata eccezionale,
+          torneremo assolutamente!"
+        </p>
+        <div class="review-author">Martina</div>
+        <div class="review-date">3 mesi fa · Google</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars-sm">★★★★★</div>
+        <p class="review-text">
+          "Atmosfera molto famigliare e cucina casalinga. Piatti sempre squisiti
+          e personale attento e cordiale. Un posto dove si torna volentieri."
+        </p>
+        <div class="review-author">Fabio Caderbe</div>
+        <div class="review-date">6 mesi fa · Google</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars-sm">★★★★★</div>
+        <p class="review-text">
+          "Posto bellissimo immerso nella natura. La cucina tipica veneta è autentica
+          come pochi posti riescono ancora ad offrire. Silenzio, relax e qualità assoluta."
+        </p>
+        <div class="review-author">Anna G.</div>
+        <div class="review-date">4 mesi fa · Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<div class="location-section" id="location">
+  <div class="location-info">
+    <span class="section-eyebrow">Dove siamo</span>
+    <h2 class="section-title">Come raggiungerci</h2>
+    <div class="location-detail">
+      <div class="location-icon">📍</div>
+      <div class="location-text">
+        <strong>Indirizzo</strong>
+        <span>SP22, 70 · 36053 Gambellara (VI) · Veneto</span>
+      </div>
+    </div>
+    <div class="location-detail">
+      <div class="location-icon">📞</div>
+      <div class="location-text">
+        <strong>Telefono</strong>
+        <span>340 758 2565</span>
+      </div>
+    </div>
+    <div class="location-detail">
+      <div class="location-icon">🕐</div>
+      <div class="location-text">
+        <strong>Orari check-in / check-out</strong>
+        <span>Arrivo dalle 15:00 · Partenza entro le 11:00</span>
+      </div>
+    </div>
+    <div class="location-detail">
+      <div class="location-icon">🚗</div>
+      <div class="location-text">
+        <strong>In auto dall'autostrada</strong>
+        <span>A4 – uscita Montebello Vicentino, poi SP22 verso Gambellara (5 min)</span>
+      </div>
+    </div>
+    <a class="btn-maps" href="https://maps.google.com/?q=SP22+70+36053+Gambellara+VI" target="_blank" rel="noopener">
+      Apri in Google Maps →
+    </a>
+  </div>
+  <div class="map-area">
+    <div class="map-pin">🗺️</div>
+    <div class="map-place">
+      Gambellara, Vicenza
+      <span>Provincia di Vicenza · Veneto</span>
+    </div>
+    <a class="btn-maps-outline"
+       href="https://www.google.com/maps/dir//SP22,+70,+36053+Gambellara+VI"
+       target="_blank" rel="noopener">
+      Indicazioni stradali
+    </a>
+  </div>
+</div>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip">
+  <div>
+    <div class="contact-strip-text">Hai domande? Chiamaci direttamente</div>
+    <div class="contact-strip-note">Siamo disponibili tutti i giorni dalle 9:00 alle 20:00</div>
+  </div>
+  <a class="contact-strip-tel" href="tel:+393407582565">📞 340 758 2565</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    Alle Visele del Grossa
+    <span>Agriturismo · Gambellara (VI)</span>
+  </div>
+  <div class="footer-links">
+    <a href="#about">Chi siamo</a>
+    <a href="#rooms">Camere</a>
+    <a href="#booking">Prenota</a>
+    <a href="#reviews">Recensioni</a>
+    <a href="#location">Dove siamo</a>
+  </div>
+  <div class="footer-copy">© 2025 Agriturismo Alle Visele del Grossa · SP22, 70 · Gambellara (VI)</div>
+</footer>
+
+<script>
+  // Imposta data minima oggi
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('f-checkin').min = today;
+  document.getElementById('f-checkout').min = today;
+
+  // Aggiorna min checkout quando si sceglie checkin
+  document.getElementById('f-checkin').addEventListener('change', function () {
+    const cout = document.getElementById('f-checkout');
+    cout.min = this.value;
+    if (cout.value && cout.value < this.value) cout.value = '';
+  });
+
+  // Preseleziona camera dal click sulla card
+  function prenotaCamera(nomeCamera) {
+    const sel = document.getElementById('f-camera');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === nomeCamera) {
+        sel.selectedIndex = i;
+        break;
+      }
+    }
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Invia richiesta (simulata)
+  function inviaRichiesta() {
+    const nome = document.getElementById('f-nome').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const checkin = document.getElementById('f-checkin').value;
+    const checkout = document.getElementById('f-checkout').value;
+    const ospiti = document.getElementById('f-ospiti').value;
+
+    if (!nome || !email || !checkin || !checkout || !ospiti) {
+      alert('Per favore compila tutti i campi obbligatori:\nNome, email, date e numero ospiti.');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert('Inserisci un indirizzo email valido.');
+      return;
+    }
+
+    if (checkin >= checkout) {
+      alert('La data di check-out deve essere successiva al check-in.');
+      return;
+    }
+
+    // Mostra conferma
+    const conf = document.getElementById('confirmation');
+    conf.style.display = 'block';
+    conf.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    // Disabilita bottone
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = '✓ Richiesta inviata';
+    btn.style.opacity = '0.6';
+    btn.disabled = true;
+  }
+</script>
+
+</body>
+</html>
